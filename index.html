@@ -1,55 +1,171 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Image Compressor</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
-</head>
-<body>
-  <main class="shell">
-    <header class="intro">
-      <span class="eyebrow">IMAGE TOOLS / 01</span>
-      <h1>Make images lighter.</h1>
-      <p>Compress JPG, PNG and GIF images into smaller JPEG files. Choose your quality, compare the results and download in seconds.</p>
-    </header>
-    <section class="panel" aria-labelledby="upload-title">
-      <div class="section-heading"><h2 id="upload-title">01. Choose your image</h2><span class="tag">Up to 20 MB*</span></div>
-      <form id="compress-form" action="compress.php" method="post" enctype="multipart/form-data">
-        <label class="drop-zone" id="drop-zone" for="image-file">
-          <span class="upload-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <strong>Drop your image here</strong>
-          <span>or <span class="browse">browse files</span></span>
-          <small>JPG, PNG or GIF</small>
-          <input id="image-file" name="image_file" type="file" accept="image/jpeg,image/png,image/gif,.jpg,.jpeg,.png,.gif" required>
-        </label>
-        <div class="selected" id="selected" hidden><div><strong id="file-name"></strong><small id="file-size"></small></div><button class="secondary" type="button" id="remove">Remove</button></div>
-        <div class="quality">
-          <div class="section-heading"><h2><label for="quality">02. Compression quality</label></h2><output id="quality-value" for="quality">70%</output></div>
-          <input type="range" id="quality" name="quality" min="10" max="100" value="70" step="1">
-          <div class="range-labels"><span>Smaller file</span><span>Higher quality</span></div>
-          <p class="hint">Quality is a JPEG encoder setting, not a guaranteed percentage of size reduction.</p>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Image Compressor</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="intro">
+        <span class="eyebrow">IMAGE TOOLS / 01</span>
+        <h1>Make images lighter.</h1>
+        <p>
+          Compress JPG, PNG and GIF images into smaller JPEG files. Choose your
+          quality, compare the results and download in seconds.
+        </p>
+      </header>
+      <section class="panel" aria-labelledby="upload-title">
+        <div class="section-heading">
+          <h2 id="upload-title">01. Choose your image</h2>
+          <span class="tag">Up to 20 MB*</span>
         </div>
-        <button class="primary" id="submit" type="submit" disabled>Compress image <span aria-hidden="true">→</span></button>
-        <p id="status" role="status" aria-live="polite"></p>
-      </form>
-      <noscript><p>JavaScript is required for previews and downloads in this interface.</p></noscript>
-    </section>
-    <section class="panel" id="preview" hidden aria-labelledby="preview-title">
-      <div class="section-heading"><h2 id="preview-title">03. Compare your images</h2><span id="result-quality" class="tag" hidden></span></div>
-      <div class="comparison">
-        <figure><div class="image-frame"><img id="original-image" alt="Original selected image"></div><figcaption><span>Original</span><strong id="original-size">—</strong></figcaption></figure>
-        <figure><div class="image-frame" id="compressed-frame"><span id="placeholder">Your compressed image will appear here.</span><img id="compressed-image" alt="Compressed JPEG image" hidden></div><figcaption><span>Compressed JPEG</span><strong id="compressed-size">—</strong></figcaption></figure>
-      </div>
-      <div id="results" hidden>
-        <div class="stats"><div><span id="change-label">Size reduction</span><strong id="reduction">—</strong></div><div><span id="saved-label">Space saved</span><strong id="saved">—</strong></div></div>
-        <div class="bars" aria-hidden="true"><div><span>Original</span><div class="track"><div id="original-bar"></div></div></div><div><span>Compressed</span><div class="track"><div id="compressed-bar"></div></div></div></div>
-        <p id="result-note" class="hint"></p>
-        <div class="actions"><a id="download" class="primary" download="compressed.jpg">Download JPEG <span aria-hidden="true">↓</span></a><button id="reset" class="secondary" type="button">Compress another image</button></div>
-      </div>
-    </section>
-    <footer><p>Images are processed on the server and returned directly to your browser. The app does not save a permanent copy.</p><p>*Hosting limits may be lower. JPEG output does not preserve transparency or GIF animation. Use non-sensitive images for public demos.</p><p>Built with PHP, GD, HTML, CSS and JavaScript · Roshan Khatiwada</p></footer>
-  </main>
-</body>
+        <form
+          id="compress-form"
+          action="compress.php"
+          method="post"
+          enctype="multipart/form-data"
+        >
+          <label class="drop-zone" id="drop-zone" for="image-file">
+            <span class="upload-icon" aria-hidden="true"
+              ><svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+              >
+                <path
+                  d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                /></svg
+            ></span>
+            <strong>Drop your image here</strong>
+            <span>or <span class="browse">browse files</span></span>
+            <small>JPG, PNG or GIF</small>
+            <input
+              id="image-file"
+              name="image_file"
+              type="file"
+              accept="image/jpeg,image/png,image/gif,.jpg,.jpeg,.png,.gif"
+              required
+            />
+          </label>
+          <div class="selected" id="selected" hidden>
+            <div>
+              <strong id="file-name"></strong><small id="file-size"></small>
+            </div>
+            <button class="secondary" type="button" id="remove">Remove</button>
+          </div>
+          <div class="quality">
+            <div class="section-heading">
+              <h2><label for="quality">02. Compression quality</label></h2>
+              <output id="quality-value" for="quality">70%</output>
+            </div>
+            <input
+              type="range"
+              id="quality"
+              name="quality"
+              min="10"
+              max="100"
+              value="70"
+              step="1"
+            />
+            <div class="range-labels">
+              <span>Smaller file</span><span>Higher quality</span>
+            </div>
+            <p class="hint">
+              Quality is a JPEG encoder setting, not a guaranteed percentage of
+              size reduction.
+            </p>
+          </div>
+          <button class="primary" id="submit" type="submit" disabled>
+            Compress image <span aria-hidden="true">→</span>
+          </button>
+          <p id="status" role="status" aria-live="polite"></p>
+        </form>
+        <noscript
+          ><p>
+            JavaScript is required for previews and downloads in this interface.
+          </p></noscript
+        >
+      </section>
+      <section
+        class="panel"
+        id="preview"
+        hidden
+        aria-labelledby="preview-title"
+      >
+        <div class="section-heading">
+          <h2 id="preview-title">03. Compare your images</h2>
+          <span id="result-quality" class="tag" hidden></span>
+        </div>
+        <div class="comparison">
+          <figure>
+            <div class="image-frame">
+              <img id="original-image" alt="Original selected image" />
+            </div>
+            <figcaption>
+              <span>Original</span><strong id="original-size">—</strong>
+            </figcaption>
+          </figure>
+          <figure>
+            <div class="image-frame" id="compressed-frame">
+              <span id="placeholder"
+                >Your compressed image will appear here.</span
+              ><img id="compressed-image" alt="Compressed JPEG image" hidden />
+            </div>
+            <figcaption>
+              <span>Compressed JPEG</span
+              ><strong id="compressed-size">—</strong>
+            </figcaption>
+          </figure>
+        </div>
+        <div id="results" hidden>
+          <div class="stats">
+            <div>
+              <span id="change-label">Size reduction</span
+              ><strong id="reduction">—</strong>
+            </div>
+            <div>
+              <span id="saved-label">Space saved</span
+              ><strong id="saved">—</strong>
+            </div>
+          </div>
+          <div class="bars" aria-hidden="true">
+            <div>
+              <span>Original</span>
+              <div class="track"><div id="original-bar"></div></div>
+            </div>
+            <div>
+              <span>Compressed</span>
+              <div class="track"><div id="compressed-bar"></div></div>
+            </div>
+          </div>
+          <p id="result-note" class="hint"></p>
+          <div class="actions">
+            <a id="download" class="primary" download="compressed.jpg"
+              >Download JPEG <span aria-hidden="true">↓</span></a
+            ><button id="reset" class="secondary" type="button">
+              Compress another image
+            </button>
+          </div>
+        </div>
+      </section>
+      <footer>
+        <p>
+          Images are processed on the server and returned directly to your
+          browser. The app does not save a permanent copy.
+        </p>
+        <p>
+          *Hosting limits may be lower. JPEG output does not preserve
+          transparency or GIF animation. Use non-sensitive images for public
+          demos.
+        </p>
+        <p>Built with PHP, GD, HTML, CSS and JavaScript · Roshan Khatiwada</p>
+      </footer>
+    </main>
+  </body>
 </html>

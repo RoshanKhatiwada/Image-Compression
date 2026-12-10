@@ -18,13 +18,16 @@ if (!isset($_FILES['image_file'])) {
     fail(400, 'No image received. The upload may exceed the server POST limit.');
 }
 $file = $_FILES['image_file'];
-if (!is_array($file) || !isset($file['error'], $file['tmp_name'], $file['size']) ||
-    !is_int($file['error']) || !is_string($file['tmp_name']) || !is_int($file['size'])) {
+if (
+    !is_array($file) || !isset($file['error'], $file['tmp_name'], $file['size']) ||
+    !is_int($file['error']) || !is_string($file['tmp_name']) || !is_int($file['size'])
+) {
     fail(400, 'Invalid upload request.');
 }
 
 switch ($file['error']) {
-    case UPLOAD_ERR_OK: break;
+    case UPLOAD_ERR_OK:
+        break;
     case UPLOAD_ERR_INI_SIZE:
     case UPLOAD_ERR_FORM_SIZE:
         fail(413, 'Image exceeds the server upload limit. Try a smaller image.');
